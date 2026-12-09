@@ -1,6 +1,6 @@
 # Satya Tadisetti — Portfolio
 
-A responsive Data & AI engineering portfolio built with React, TypeScript, Vite, and React Three Fiber. Includes an interactive 3D hero, resume-based case studies, conceptual architecture diagrams, career timeline, and downloadable resume.
+A responsive Data & AI engineering portfolio built with React, TypeScript, Vite, and React Three Fiber. Includes a scroll-driven 3D story, resume-based case studies, conceptual architecture diagrams, career timeline, and downloadable resume.
 
 ## Local development
 
@@ -19,7 +19,11 @@ npm run build
 npm run preview
 ```
 
-`dist/` contains the static website. The 3D scene is loaded separately; reduced-motion users receive a static illustration. WebGL errors have a static fallback. Native dialogs support keyboard focus containment and Escape dismissal.
+`dist/` contains the static website. The 3D scene is loaded separately. The data journey opens with illustrative event records and market-signal panels, expands and separates the panels as the camera moves inward, follows records through an expanding ingestion corridor with a scan plane, organizes them into lakehouse tables that fan apart as you scroll, and connects market data, SEC filings, and news in a research evidence graph. An Inspect data layers control highlights raw records, validated data, and analytics tables. Sample records and charts are explicitly illustrative. Chapter controls use native scrolling; scrolling upward reverses the sequence. Reduced-motion users receive a shorter static introduction. Ambient animation can be paused and stops when hidden. WebGL errors have a static fallback. Native dialogs support keyboard focus containment and Escape dismissal.
+
+## Interactive work gallery
+
+The Data Architecture Lab presents three explorable 3D systems. Drag the model to orbit; use the project controls or arrow keys on the focused explorer to switch worlds. Optional project tours advance only when started. Vertical scrolling continues through the page. Case studies include selectable 3D architecture components and keyboard-accessible story tabs. Scene code loads near the viewport, stops animating when hidden, and uses a CSS depth illustration for reduced motion or WebGL failure. Career, skills, education, and contact sections use responsive depth effects.
 
 ## Content updates
 

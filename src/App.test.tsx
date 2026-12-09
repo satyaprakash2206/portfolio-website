@@ -10,6 +10,7 @@ beforeAll(()=>{
  vi.stubGlobal('IntersectionObserver',class {observe(){} disconnect(){}});
  Element.prototype.scrollIntoView=vi.fn();
  HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};
+ HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
 });
 afterEach(cleanup);
 describe('portfolio journeys',()=>{
@@ -46,6 +47,26 @@ describe('portfolio journeys',()=>{
   expect(screen.getByText(/Automated workflows for 1M/)).toBeTruthy();
   expect(screen.getByRole('link',{name:/Download resume/i}).getAttribute('href')).toMatch(/Satya_Tadisetti_Resume.pdf$/);
   expect(screen.getByRole('link',{name:/Connect on LinkedIn/}).getAttribute('href')).toBe('https://www.linkedin.com/in/satya-tadisetti-6847b416a/');
+ });
+ it('switches gallery worlds and opens the currently selected system',async()=>{
+  const user=userEvent.setup();render(<App/>);
+  await user.click(screen.getByRole('button',{name:'Next project'}));
+  expect(screen.getByRole('button',{name:'Preview Equity data platform modernization'}).getAttribute('aria-pressed')).toBe('true');
+  await user.click(screen.getByRole('button',{name:'Enter this system'}));
+  expect(screen.getByRole('dialog',{name:'Equity data platform modernization'})).toBeTruthy();
+ });
+ it('supports keyboard exploration of worlds and case-study chapters',async()=>{
+  const user=userEvent.setup();render(<App/>);
+  const explorer=screen.getByRole('group',{name:'Project model explorer'});
+  explorer.focus();await user.keyboard('{ArrowRight}{ArrowRight}');
+  expect(screen.getByRole('button',{name:'Preview Multi-agent investment research'}).getAttribute('aria-pressed')).toBe('true');
+  await user.click(screen.getByRole('button',{name:'Enter this system'}));
+  const challenge=screen.getByRole('tab',{name:'The challenge'});
+  challenge.focus();await user.keyboard('{ArrowRight}');
+  expect(screen.getByRole('tab',{name:'My contribution'}).getAttribute('aria-selected')).toBe('true');
+  expect(screen.getByRole('tabpanel').textContent).toContain('Built a multi-agent research platform');
+  await user.keyboard('{End}');
+  expect(screen.getByRole('tabpanel').textContent).toContain('1M+ market events');
  });
  it('connects hero exploration to the correct case study',async()=>{
   const user=userEvent.setup();render(<App/>);
