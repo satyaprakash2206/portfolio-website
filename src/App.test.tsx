@@ -73,3 +73,12 @@ describe('portfolio journeys',()=>{
   expect(screen.getAllByRole('button',{name:/Read case study:/})).toHaveLength(1);
  });
 });
+describe('data lake section',()=>{
+ it('exposes the real totals to assistive tech',()=>{
+  render(<App/>);
+  const lake=screen.getByRole('heading',{name:/Every pipeline/}).closest('section')!;
+  expect(within(lake).getAllByText('70M+').some(el=>el.className==='sr-only')).toBe(true);
+  expect(within(lake).getAllByText('300K+').some(el=>el.className==='sr-only')).toBe(true);
+  expect(within(lake).getByRole('img',{name:/glass jar/})).toBeTruthy();
+ });
+});

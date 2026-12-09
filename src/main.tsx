@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowUpRight, Check, Copy, Download, Linkedin, Mail, MapPin, Menu, Minus, Plus, X } from 'lucide-react';
 import { categories, experience, skillGroups, studies, type Category, type Study } from './data';
 import Galaxy from './Galaxy';
+import DataDrip from './DataDrip';
+import DataJar from './DataJar';
 import CaseStudy from './CaseStudy';
 import './galaxy.css';
 
@@ -143,6 +145,7 @@ export function App() {
             </div>
           </div>
           <Galaxy reduced={reduced} choose={choose} open={openById} progress={heroP} />
+          {!reduced && <DataDrip progress={heroP} />}
           {!reduced && (
             <div className="dive" aria-hidden="true">
               <p className="mono-eyebrow">ENTERING THE GALAXY</p>
@@ -156,6 +159,8 @@ export function App() {
         <div className="metrics" data-reveal data-scroll>
           {metrics.map((m) => <div key={m.label} className="metric"><strong>{m.value}</strong><span>{m.label}</span></div>)}
         </div>
+
+        <DataJar reduced={reduced} />
 
         <section id="work" ref={workRef} className="section">
           <div className="section-head" data-reveal>

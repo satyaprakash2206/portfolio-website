@@ -43,15 +43,19 @@ export default function Galaxy({ reduced, choose, open, progress }: { reduced: b
   const drag = useRef({ x: 0, y: 0 });
   const start = useRef<{ px: number; py: number; x: number; y: number } | null>(null);
   const [hover, setHover] = useState<PlanetId | null>(null);
-  const [visible, setVisible] = useState(true);
-  const [webgl] = useState(canUseWebGL);
+  const [inView, setInView] = useState(true);
+  const [tabVisible, setTabVisible] = useState(() => !document.hidden);
+  const visible = inView && tabVisible;
+  const [webgl] = useState(() => !reduced && canUseWebGL());
 
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting && !document.hidden));
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting));
     io.observe(el);
-    return () => io.disconnect();
+    const onVis = () => setTabVisible(!document.hidden);
+    document.addEventListener('visibilitychange', onVis);
+    return () => { io.disconnect(); document.removeEventListener('visibilitychange', onVis); };
   }, []);
 
   const down = (e: PointerEvent<HTMLDivElement>) => {
